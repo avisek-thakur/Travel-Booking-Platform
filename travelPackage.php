@@ -25,11 +25,12 @@ include("./components/Navbar.php");
                 $availableSlots = $packageData['totalSlots'] -  $packageData['booked_slots'];
 
                 
-                // $mainImage = str_replace('../', '', BASE_URL. $packageData['images'][0]);
-                $mainImage = str_replace('../', '',  $packageData['images'][0]);
-
+                $mainImage = str_replace('../', '', BASE_URL. $packageData['images'][0]);
+                // $mainImage = str_replace('../', '',  $packageData['images'][0]);
                 for ($i = 0; $i < count($packageData['images']); $i++) {
-                    $image = str_replace('../', '',  $packageData['images'][$i]);
+                    $image = str_replace('../', '',  BASE_URL.$packageData['images'][$i]);
+
+
                     $class = ($i === 0) ? 'main-grid-image' : 'sub-grid-image';
                     echo "<img class='{$class}' src='{$image}' alt='Activity Image' />";
                 }
@@ -53,7 +54,7 @@ include("./components/Navbar.php");
             } catch (Exception $e) {
                 echo $e->getMessage();
             }
-            if($availableSlots <= 0){
+            if($availableSlots <= 0 || !isLoggedIn()){
                     echo "
                 <div disabled class='check-availability-container'>
                 <button class='check-btn-disabled' disabled >

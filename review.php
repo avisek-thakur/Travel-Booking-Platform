@@ -1,3 +1,119 @@
+<?php
+require_once('./conn.php');
+require_once('./model/Review.php');
+require_once('./utilities/renderStar.php');
+
+$package_id = isset($_GET['package']) ? $_GET['package'] : '';
+$reviewObj  = new Review($conn);
+$reviews    = $reviewObj->getReviewByPackageID($package_id);
+?>
+
+<style>
+  /* ... all your existing CSS here ... */
+</style>
+
+<section class="reviews-section">
+
+  <?php if (count($reviews) > 0): ?>
+    <h2 class="section-label">What people say</h2>
+  <?php endif; ?>
+
+  <?php if (isLoggedIn()): ?>
+  <div class="review-input-card">
+    <div class="input-top">
+      <div class="rv-avatar">YOU</div>
+      <form class="review-form" id="reviewForm" method="post" action="utilities/newReview.php" onsubmit="return handleReviews()">
+        <input type="text" name="package_id" id="package_id" hidden/>
+        <div class="rating-input" id="ratingInput">
+          <input type="radio" name="rating" id="r5" value="5"><label for="r5">★</label>
+          <input type="radio" name="rating" id="r4" value="4"><label for="r4">★</label>
+          <input type="radio" name="rating" id="r3" value="3"><label for="r3">★</label>
+          <input type="radio" name="rating" id="r2" value="2"><label for="r2">★</label>
+          <input type="radio" name="rating" id="r1" value="1"><label for="r1">★</label>
+        </div>
+        <textarea id="reviewText" name="review" placeholder="What was your experience like?" rows="2" maxlength="280"></textarea>
+        <p class="error-message"></p>
+        <div class="form-footer">
+          <button type="submit" class="submit-btn">Post review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <?php endif; ?>
+
+  <div id="reviewsContainer" class="reviews-list">
+    <?php foreach ($reviews as $review): ?>
+      <div class="review-item">
+        <div class="item-avatar" style="background:#fde8d8;color:#c0622a">
+          <?= htmlspecialchars($review['firstName'][0]) . '.' . htmlspecialchars($review['lastName'][0]) ?>
+        </div>
+        <div class="review-content">
+          <div class="review-header">
+            <div class="review-meta">
+              <span class="review-name"><?= htmlspecialchars($review['firstName'] . ' ' . $review['lastName']) ?></span>
+              <span class="review-stars"><?= renderStars(intval($review['rating'])) ?></span>
+            </div>
+            <span class="review-time"><?= htmlspecialchars($review['createdAt']) ?></span>
+          </div>
+          <p class="review-text"><?= htmlspecialchars($review['review']) ?></p>
+        </div>
+      </div>
+    <?php endforeach; ?>
+  </div>
+
+</section>
+
+<script>
+ 
+
+   
+
+    function stars(n) {
+      return '★'.repeat(n) + '☆'.repeat(5 - n);
+    }
+       
+    const container = document.getElementById('reviewsContainer');
+
+
+
+
+  function handleReviews() {
+    const textarea = document.getElementById('reviewText');
+    const ratingInput = document.getElementById('ratingInput');
+    const packageId = document.getElementById('package_id');
+    const errorMessage = document.querySelector('.error-message');
+    textarea.addEventListener('input', () => textarea.classList.remove('rv-error'));
+    ratingInput.addEventListener('change', () => ratingInput.classList.remove('rv-error'));
+    const text = textarea.value.trim();
+    const ratingEl = document.querySelector('input[name="rating"]:checked');
+    const params = new URLSearchParams(window.location.search);
+     packageId.value = params.get('package');
+
+    let hasError = false;
+    errorMessage.textContent = "";
+    if (!ratingEl || !text) {
+      ratingInput.classList.add('rv-error');
+      textarea.classList.add('rv-error');
+      errorMessage.textContent += "Error! Please Give a review and rating before pressing submit"
+      hasError = true;
+    }
+
+    if (hasError) return false;
+
+    return true;
+    errorMessage.textContent = "";
+    const el = buildReviewEl({
+      name: 'You',
+      rating: +ratingEl.value,
+      text
+    }, 0);
+    el.style.animationDelay = '0s';
+    container.insertBefore(el, container.firstChild);
+    this.reset();
+
+  }
+</script>
+
 <style>
   .reviews-section {
     max-width: 800px;
@@ -250,115 +366,3 @@
     color: red;
   }
 </style>
-
-
-
-<section class="reviews-section">
-
-  <h2 class="section-label">What people say</h2>
-
-  <div class="review-input-card">
-    <div class="input-top">
-      <div class="rv-avatar">YOU</div>
-      <form class="review-form" id="reviewForm" method="post" action="utilities/newReview.php" onsubmit="return handleReviews()">
-        <input type="text" name="package_id" id="package_id" hidden/>
-        <div class="rating-input" id="ratingInput">
-          <input type="radio" name="rating" id="r5" value="5"><label for="r5">★</label>
-          <input type="radio" name="rating" id="r4" value="4"><label for="r4">★</label>
-          <input type="radio" name="rating" id="r3" value="3"><label for="r3">★</label>
-          <input type="radio" name="rating" id="r2" value="2"><label for="r2">★</label>
-          <input type="radio" name="rating" id="r1" value="1"><label for="r1">★</label>
-        </div>
-        <textarea id="reviewText" name="review" placeholder="What was your experience like?" rows="2" maxlength="280"></textarea>
-        <p class="error-message"></p>
-        <div class="form-footer">
-          <button type="submit" class="submit-btn">Post review</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div id="reviewsContainer" class="reviews-list">
-<?php
-require_once('./conn.php');
-require_once('./model/Review.php');
-require_once('./utilities/renderStar.php');
-
-
-$package_id = isset($_GET['package']) ? $_GET['package'] : '';
-$reviewObj = new Review($conn);
-$reviews = $reviewObj->getReviewByPackageID($package_id);
-foreach($reviews as $review){
-
-echo "<div class='review-item'>
-        <div class='item-avatar' style='background:#fde8d8;color:#c0622a'>" 
-            . $review['firstName'][0] . "." . $review['lastName'][0] . 
-        "</div>
-        <div class='review-content'>
-            <div class='review-header'>
-                <div class='review-meta'>
-                    <span class='review-name'>" . htmlspecialchars($review['firstName']. " ".$review['lastName'] ) . "</span>
-                    <span class='review-stars'>" . renderStars(intval($review['rating'])) . "</span>
-                </div>
-            <span class='review-time'>" .htmlspecialchars($review['createdAt']) . "</span>
-            </div>
-            <p class='review-text'>". htmlspecialchars($review['review']) ."</p>
-        </div>
-    </div>";
-    }
-
-      ?>
-  </div>
-
-</section>
-
-<script>
- 
-
-   
-
-    function stars(n) {
-      return '★'.repeat(n) + '☆'.repeat(5 - n);
-    }
-       
-    const container = document.getElementById('reviewsContainer');
-
-
-
-
-  function handleReviews() {
-    const textarea = document.getElementById('reviewText');
-    const ratingInput = document.getElementById('ratingInput');
-    const packageId = document.getElementById('package_id');
-    const errorMessage = document.querySelector('.error-message');
-    textarea.addEventListener('input', () => textarea.classList.remove('rv-error'));
-    ratingInput.addEventListener('change', () => ratingInput.classList.remove('rv-error'));
-    const text = textarea.value.trim();
-    const ratingEl = document.querySelector('input[name="rating"]:checked');
-    const params = new URLSearchParams(window.location.search);
-     packageId.value = params.get('package');
-
-    let hasError = false;
-    errorMessage.textContent = "";
-    if (!ratingEl || !text) {
-      ratingInput.classList.add('rv-error');
-      textarea.classList.add('rv-error');
-      errorMessage.textContent += "Error! Please Give a review and rating before pressing submit"
-      hasError = true;
-    }
-
-    if (hasError) return false;
-
-    return true;
-    errorMessage.textContent = "";
-    const el = buildReviewEl({
-      name: 'You',
-      rating: +ratingEl.value,
-      text
-    }, 0);
-    el.style.animationDelay = '0s';
-    container.insertBefore(el, container.firstChild);
-    this.reset();
-
-  }
-</script>

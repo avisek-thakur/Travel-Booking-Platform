@@ -124,7 +124,7 @@ ORDER BY p.created_at DESC";
         return $activities;
     }
 
-public function searchPackage($location, $date)
+public function searchPackage($name, $date)
 {
     $sql = "SELECT t.*, 
             GROUP_CONCAT(DISTINCT i.image_path SEPARATOR '|') AS image_list,
@@ -144,9 +144,9 @@ public function searchPackage($location, $date)
     $params = [];
     $types = "";
 
-    if (!empty($location)) {
-        $sql .= " AND t.location LIKE ?";
-        $params[] = "%$location%";
+    if (!empty($name)) {
+        $sql .= " AND t.name LIKE ?";
+        $params[] = "%$name%";
         $types .= "s";
     }
 

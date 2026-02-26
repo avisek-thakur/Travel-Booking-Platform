@@ -1,6 +1,6 @@
 <?php
-include("../conn.php");
-include('../model/travel_package.php');
+include("../../conn.php");
+include('../../model/travel_package.php');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     return;
 }
@@ -9,7 +9,7 @@ $errors        = [];
 $uploadedFiles = [];
 $totalUploaded = 0;
 
-$uploadDir     = "../uploads/packages/";
+$uploadDir     = "../../uploads/packages/";
 $allowedTypes  = ['image/jpeg', 'image/png', 'image/svg'];
 $minImages     = 3;
 $maxImages     = 4;

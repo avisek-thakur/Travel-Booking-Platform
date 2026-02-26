@@ -167,21 +167,20 @@ async function handleSubmit(event) {
     }
   }
 
-  // Send to PHP via XMLHttpRequest
   const xhr = new XMLHttpRequest();
+  xhr.open('POST', 'utility/createPackage.php', true);
 
-  // Configure the request
-  xhr.open('POST', 'createPackage.php', true);
-
-  // Handle the response
   xhr.onload = function () {
     if (xhr.status >= 200 && xhr.status < 300) {
       console.log("Server Response:", xhr.responseText);
       alert("Package created successfully!");
-      // Optionally reset the form or redirect
-      // window.location.href = 'packages.php';
+      
+
+      window.location.href="http://localhost/Travel-Booking-Platform/admin/dashboard.php?package=success";
+
     } else {
       console.error("Server Error:", xhr.statusText);
+      window.location.href="http://localhost/Travel-Booking-Platform/admin/dashboard.php?package=fail";
       alert("Error creating package. Please try again.");
     }
   };

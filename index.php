@@ -190,7 +190,9 @@ include("model/travel_package.php");
 </style>
 
 <body>
-  <?php include("./components/Navbar.php"); ?>
+  <?php include("./components/Navbar.php"); 
+  
+  ?>
 
   <div class="search-wrapper">
     <div class="search-box">
@@ -253,3 +255,18 @@ include("model/travel_package.php");
 
 </body>
 </html>
+
+<?php
+require_once "./components/Notificaton.php";
+$status = isset($_GET['status']) ? $_GET['status'] : "";
+$name = isset($_GET['name']) ? $_GET['name'] : "";
+
+if (!empty($status)) {
+    if ($status == 'success') {
+        showToast( "Booked Package Successfully", 'success');
+    } else if ($status == 'fail') {
+        showToast("Unable to perform current action", 'error');
+    }
+}
+
+?>

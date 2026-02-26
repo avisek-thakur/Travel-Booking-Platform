@@ -12,7 +12,7 @@
             if (isLoggedIn()) {
                 echo '<div>
     <div class="flex items-center justify-center text-sm font-bold rounded-full cursor-pointer select-none bg-slate-100 h-9 w-9 avatar">
-        ' . htmlspecialchars("SK") . '
+      <img class="rounded-3xl" src="public/default-photo.jpg" />
     </div>
 </div>';
             } else {
@@ -52,6 +52,14 @@ echo '<div class="flex items-center h-10 mx-2 bg-red-300 rounded-b-md ">
     <p class="px-5 text-xl">Log in to unlock full access to all website features.</p>';
 
 }
+?>
+<?php
+// if(isLoggedIn() && !isVerfied()){
+
+// echo '<div class="flex items-center h-10 mx-2 bg-red-300 rounded-b-md ">
+//     <p class="px-5 text-xl">Please Verify Your account. <a href="utilities/verify.php"><u>Verify</u></a></p>';
+
+// }
 ?>
    
 

@@ -382,3 +382,16 @@ if ($dashboardStats['success'] == true) {
             </div>
         </div>
     </div>
+<?php 
+require_once "../components/Notificaton.php";
+$packageStatus = isset($_GET['package']) ? $_GET['package'] : "";
+
+if (!empty($packageStatus)) {
+    if ($packageStatus == 'success') {
+        showToast("New Package Created Successfully", 'success');
+    } else if ($packageStatus == 'fail') {
+        showToast("Unable to perform current action", 'error');
+    }
+}
+
+?>

@@ -1,6 +1,5 @@
 <?php
-require_once('../conn.php');
-
+include '../conn.php';
 class User
 {
     private $conn;
@@ -11,6 +10,9 @@ class User
     private $phone;
     private $dateOfBirth;
     private $role;
+    private $token;
+
+    private $verified;
 
     public function __construct($conn)
     {
@@ -81,7 +83,53 @@ class User
         }
     }
 
-    public function authenticateUser($email, $password)
+public function authenticateUser($email, $password)
+{
+    try {
+        $stmt = $this->conn->prepare('SELECT u.userID, u.email, u.password, u.role, uv.token, uv.verified 
+            FROM user u
+            LEFT JOIN user_verification uv ON u.userID = uv.userId
+            WHERE u.email = ?');
+        $stmt->bind_param('s', $email);
+
+        if ($stmt->execute()) {
+            $stmt->store_result();
+            if ($stmt->num_rows > 0) {
+                $hashedPassword = "";
+                $stmt->bind_result($this->userId, $this->email, $hashedPassword, $this->role, $this->token, $this->verified);
+                while ($stmt->fetch()) {
+                    if (password_verify($password, $hashedPassword)) {
+
+                        if ($this->token === null && $this->verified === null) {
+                            $this->verified = 0;
+                            $this->token    = strval(random_int(100000, 999999));
+
+                            $insert = $this->conn->prepare(
+                                'INSERT INTO user_verification (userId, token, verified, verifiedAt) VALUES (?, ?, 0, NULL)'
+                            );
+                            $insert->bind_param('ss', $this->userId, $this->token);
+                            $insert->execute();
+                        }
+
+                        return [
+                            'userId'   => $this->userId,
+                            'email'    => $this->email,
+                            'role'     => $this->role,
+                            'token'    => $this->token,
+                            'verified' => $this->verified
+                        ];
+                    }
+                }
+            }
+        }
+        return false;
+    } catch (\Throwable $th) {
+        echo $th->getMessage();
+        return false;
+    }
+}
+
+   public function logInUser($email, $password)
     {
         try {
             $stmt = $this->conn->prepare('SELECT userID, email, password,role FROM user WHERE email = ?');
@@ -109,7 +157,6 @@ class User
             return false;
         }
     }
-
 
 
     function newUser($userData)

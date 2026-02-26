@@ -1,5 +1,6 @@
 CREATE DATABASE IF NOT EXISTS travelbook;
 
+use travelbook;
 
 CREATE TABLE User (
     userID VARCHAR(36) PRIMARY KEY,
@@ -17,7 +18,7 @@ CREATE TABLE User_Verification (
     verifiedAt DATETIME,
     token VARCHAR(6),
     verified TINYINT(1),
-    FOREIGN KEY (userId) REFERENCES User(userID) ON DELETE CASCADE ON DELETE CASCADE
+    FOREIGN KEY (userId) REFERENCES User(userID) ON DELETE CASCADE 
 );
 
 -- Travel Package 
@@ -31,7 +32,7 @@ CREATE TABLE travelPackages (
     starting_date DATE,
     location VARCHAR(255),
     price DECIMAL(10, 2),
-    description TEXT
+    description TEXT,
     totalSlots INT
 );
 

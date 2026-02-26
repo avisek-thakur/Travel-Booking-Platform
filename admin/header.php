@@ -9,7 +9,7 @@
 </head>
 <body>
 
-    <div class="flex items-center justify-center w-screen h-screen">
+    <div class="flex-center full-screen">
         <aside class="w-1/4 h-full ">
             <?php
             
@@ -30,9 +30,24 @@ if(isLoggedIn() && !isAdmin()){
 }
 
 
-
 ?>
         </aside>
+<style>
+    .main-header-body{
+        width: 75%;
+        height: 100%;
+    }
 
-        <main class="flex items-center justify-center w-3/4 h-full mt-15 ">
+    .full-screen{
+        height: 100vh;
+        width: 100vw;
+    }
+
+    .flex-center{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+</style>
+        <main class="flex-center main-header-body mt-15 ">
             

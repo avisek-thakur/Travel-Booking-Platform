@@ -36,16 +36,20 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 $user = new User($conn);
 
-$userData = $user->authenticateUser($email, $password);
+$userData = $user->logInUser($email, $password);
 
 if ($userData) {
     $_SESSION["userID"] = $userData['userId'];
     $_SESSION["role"] = $userData['role'];
+    // $_SESSION["token"] = $userData['token'];
+    // $_SESSION["verified"] = $userData['verified'];
+    
+    
 
     echo json_encode([
         "success" => true,
         "role" => $userData['role'],
-        "message" => "Login successful"
+        "message" => "Login successfull"
     ]);
     exit;
 }

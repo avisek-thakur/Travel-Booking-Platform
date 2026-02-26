@@ -1,7 +1,7 @@
 <?php
-include("../conn.php");
-include("../model/user.php"); 
-include("./header.php");
+("../../conn.php");
+include("../..//model/user.php"); 
+include("../header.php");
 
 $errors = [];
 

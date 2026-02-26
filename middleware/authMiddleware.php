@@ -20,6 +20,18 @@ function isAdmin()
     return false;
 }
 
+function isVerfied()
+{
+    if (isLoggedIn()) {
+        if (isset($_SESSION["verified"]) && !empty($_SESSION["verified"])) {
+            if ($_SESSION["verified"] == 1) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 
 
 

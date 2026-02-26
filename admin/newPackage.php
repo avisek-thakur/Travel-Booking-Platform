@@ -4,8 +4,8 @@
 <?php
 require_once("./header.php");
 ?>
-<div class="h-screen pt-20 ">
-<form  action="createPackage.php" enctype="multipart/form-data" method="post" onsubmit="return handleSubmit(event)">
+<div class="min-h-screen pt-20 ">
+<form  action="/utility/createPackage.php" enctype="multipart/form-data" method="post" onsubmit="return handleSubmit(event)">
     <div class="flex justify-center w-[500px]">
         <div class="grid grid-cols-3 gap-5 place-content-center  *:rounded-xl ">
 
